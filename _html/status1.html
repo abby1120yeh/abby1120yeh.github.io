@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股市投資</title>
+<style>
+body{font-family:"Microsoft JhengHei",Arial,sans-serif;background:#f5f6f8;margin:0;padding:16px;color:#222}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#666;font-size:13px;margin-bottom:12px}
+.cards{display:flex;gap:10px;flex-wrap:nowrap;align-items:stretch;margin-bottom:12px}
+.head{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:0 4px}
+.card{background:#fff;border-radius:10px;padding:10px 14px;flex:1;min-width:0;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card .t{color:#888;font-size:12px}
+.card .v{font-size:20px;font-weight:bold;margin-top:2px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid #eee;font-size:14px}
+th{background:#fafafa;color:#666;font-weight:normal}
+td:first-child,th:first-child{text-align:left}
+input{width:64px;text-align:right;border:1px solid #ddd;border-radius:5px;padding:3px 5px;font-size:14px}
+.up{color:#d32f2f}.down{color:#2e9e4f}
+button{background:#1976d2;color:#fff;border:0;border-radius:7px;padding:8px 18px;font-size:14px;cursor:pointer}
+.bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:#1976d2}
+.note{color:#888;font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="cards">
+<div class="head"><span id="today"></span>　<button onclick="refresh()">更新報價</button> <span id="status"></span></div>
+<div class="card"><div class="t">總市值</div><div class="v" id="totalValue">-</div></div>
+<div class="card"><div class="t">總成本</div><div class="v" id="totalCost">-</div></div>
+<div class="card"><div class="t">未實現損益</div><div class="v" id="totalPnl">-</div></div>
+<div class="card"><div class="t">今日漲跌</div><div class="v" id="totalDay">-</div></div>
+</div>
+<table>
+<thead><tr><th>代號 / 名稱</th><th>收盤</th><th>漲跌</th><th>%</th><th>成本</th><th>張數</th><th>市值</th><th>損益</th><th>損益%</th><th>比重</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="note">開啟頁面自動向證交所抓最新收盤；成本與張數可編輯連動，但不保存，重新整理回到預填值。損益未含配息與手續費。</div>
+</div>
+<script>
+const holdings=[
+{symbol:'00407A',name:'主動凱基台灣',cost:8.78,lots:75,price:6.87,change:0.28},
+{symbol:'009816',name:'凱基台灣TOP50',cost:13.55,lots:100,price:13.30,change:0.34},
+{symbol:'00878',name:'國泰永續高股息',cost:20.21,lots:42,price:28.27,change:0.65},
+{symbol:'00919',name:'群益台灣精選高息',cost:23.53,lots:26,price:26.30,change:0.33},
+{symbol:'00924',name:'復華S&P500成長',cost:27.41,lots:25,price:32.04,change:0.09},
+{symbol:'00916',name:'國泰全球品牌50',cost:22.90,lots:2,price:28.05,change:-0.05},
+{symbol:'4142',name:'國光生',cost:18.45,lots:2,price:15.45,change:0.10}
+];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const cls=n=>n>0?'up':(n<0?'down':'');
+const sign=n=>(n>0?'+':'')+fmt(n);
+function render(){
+  const tv=holdings.reduce((a,h)=>a+h.price*h.lots*1000,0);
+  const tc=holdings.reduce((a,h)=>a+h.cost*h.lots*1000,0);
+  const td=holdings.reduce((a,h)=>a+h.change*h.lots*1000,0);
+  document.getElementById('totalValue').textContent=fmt(tv);
+  document.getElementById('totalCost').textContent=fmt(tc);
+  const pnl=tv-tc, el=document.getElementById('totalPnl');
+  el.textContent=sign(pnl)+' ('+(pnl>=0?'+':'')+(100*pnl/tc).toFixed(2)+'%)'; el.className='v '+cls(pnl);
+  const de=document.getElementById('totalDay');
+  de.textContent=sign(td); de.className='v '+cls(td);
+  document.getElementById('rows').innerHTML=holdings.map((h,i)=>{
+    const v=h.price*h.lots*1000,c=h.cost*h.lots*1000,p=v-c;
+    const pct=h.price-h.change?100*h.change/(h.price-h.change):0;
+    return `<tr><td><b>${h.symbol}</b> ${h.name}</td>
+    <td>${h.price.toFixed(2)}</td>
+    <td class="${cls(h.change)}">${h.change>0?'+':''}${h.change.toFixed(2)}</td>
+    <td class="${cls(h.change)}">${pct>0?'+':''}${pct.toFixed(2)}%</td>
+    <td><input type="number" step="0.01" value="${h.cost}" onchange="holdings[${i}].cost=parseFloat(this.value)||0;render()"></td>
+    <td><input type="number" step="1" value="${h.lots}" onchange="holdings[${i}].lots=parseFloat(this.value)||0;render()"></td>
+    <td>${fmt(v)}</td>
+    <td class="${cls(p)}">${sign(p)}</td>
+    <td class="${cls(p)}">${(p>=0?'+':'')+(100*p/c).toFixed(2)}%</td>
+    <td><div class="bar"><i style="width:${(100*v/tv).toFixed(1)}%"></i></div>${(100*v/tv).toFixed(1)}%</td></tr>`;
+  }).join('');
+}
+async function refresh(){
+  const st=document.getElementById('status'); st.textContent='抓價中…';
+  let ok=0;
+  await Promise.all(holdings.map(async h=>{
+    try{
+      const r=await fetch('https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo='+h.symbol);
+      const d=await r.json(); const last=d.data[d.data.length-1];
+      h.price=parseFloat(last[6].replace(/,/g,'')); h.change=parseFloat(last[7].replace('+','')); ok++;
+    }catch(e){}
+  }));
+  st.textContent=ok===holdings.length?'已更新':'部分抓價失敗，保留原收盤';
+  render();
+}
+document.getElementById('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'});
+render(); refresh();
+</script>
+</body>
+</html>
