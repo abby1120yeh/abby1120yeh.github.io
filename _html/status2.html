@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Gray的股市UI（靜態版）</title>
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: #f4f4f2;
+        color: #111;
+        font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+        padding: 18px 14px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 18px);
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; }
+
+      .topbar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+        margin-bottom: 10px;
+      }
+      .date { font-size: 20px; font-weight: 700; letter-spacing: .02em; }
+      .date .weekday { font-size: 15px; font-weight: 600; color: #555; margin-left: 6px; }
+      .spacer { flex: 1; }
+      button {
+        min-height: 40px; padding: 8px 22px;
+        font: inherit; font-size: 16px; font-weight: 700;
+        border: 1.5px solid #333; border-radius: 8px;
+        background: #fff; color: #111; cursor: pointer;
+      }
+      button.primary { background: #111; color: #fff; }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .55; cursor: wait; }
+
+      .note { font-size: 13.5px; color: #555; line-height: 1.55; margin: 0 0 10px; }
+      .status {
+        display: none; font-size: 14px; line-height: 1.5;
+        padding: 9px 12px; border-radius: 8px; margin-bottom: 10px;
+        background: #eef4ff; border: 1px solid #b9cdf5; color: #173a75;
+      }
+      .status.show { display: block; }
+      .status.warn { background: #fff4e0; border-color: #ecc887; color: #6b4a08; }
+
+      .sheet {
+        background: #fff; border: 1.5px solid #555;
+        box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      }
+      table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      th, td {
+        border: 1px solid #777; padding: 5px 4px;
+        text-align: center; vertical-align: middle;
+        font-size: 17px; font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      thead th { background: #e9e9e9; font-weight: 700; padding: 9px 4px; white-space: nowrap; }
+      col.c-code { width: 9%; } col.c-close { width: 9%; } col.c-change { width: 9%; }
+      col.c-pct { width: 7.5%; } col.c-cost { width: 10%; } col.c-lots { width: 8%; }
+      col.c-e { width: 12.5%; } col.c-t { width: 12.5%; } col.c-d { width: 12%; }
+      col.c-dpct { width: 10.5%; }
+
+      td input {
+        width: 100%; min-height: 36px; padding: 4px 5px;
+        font: inherit; font-size: 16px; text-align: center;
+        border: 1px solid #999; border-radius: 4px; background: #fff; color: #111;
+        font-variant-numeric: tabular-nums;
+      }
+      td input:focus { outline: 2px solid #2f6fed; outline-offset: 0; border-color: #2f6fed; }
+      input[type=number]::-webkit-outer-spin-button,
+      input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+
+      /* 彩色代號欄底色，照原圖順序 */
+      tr.r0 td.paint { background: #e04df0; }
+      tr.r1 td.paint { background: #ff3b30; }
+      tr.r2 td.paint { background: #7ee83a; }
+      tr.r3 td.paint { background: #fff200; }
+      tr.r4 td.paint { background: #ffab2e; }
+      tr.r5 td.paint { background: #35d6f5; }
+      tr.r6 td.paint { background: #bdbdbd; }
+      td.paint { font-weight: 700; }
+
+      .chg { display: inline-block; min-width: 62px; padding: 4px 6px; font-weight: 600; }
+      .chg.up { background: #ff3b30; color: #111; }
+      .chg.down { background: #35c759; color: #111; }
+      .up-text { color: #d70015; font-weight: 600; }
+      .down-text { color: #0a7d2c; font-weight: 600; }
+      .muted { color: #bbb; }
+
+      tfoot td { background: #f2f2f2; font-weight: 700; padding: 10px 4px; }
+      tfoot td.motto { font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+      tfoot td.word { font-size: 19px; letter-spacing: .55em; text-indent: .55em; white-space: nowrap; }
+
+      .foot { font-size: 13px; color: #777; margin-top: 10px; line-height: 1.6; }
+
+      /* 手機：每檔改成卡片式格子，不橫向捲動 */
+      @media (max-width: 760px) {
+        body { padding: 12px 10px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 14px); }
+        .date { font-size: 18px; }
+        .topbar { display: grid; grid-template-columns: 1fr 1fr; }
+        .topbar .date { grid-column: span 2; }
+        .topbar .spacer { display: none; }
+        .sheet { border: none; background: transparent; box-shadow: none; }
+        table, tbody, tfoot { display: block; }
+        thead, colgroup { display: none; }
+        tr {
+          display: grid; grid-template-columns: repeat(3, 1fr);
+          background: #fff; border: 1.5px solid #555; margin-bottom: 12px;
+        }
+        td {
+          display: flex; flex-direction: column; justify-content: center; gap: 3px;
+          min-height: 62px; padding: 7px 6px; font-size: 16px;
+        }
+        td::before {
+          content: attr(data-label);
+          font-size: 12px; font-weight: 700; color: #666; letter-spacing: .04em;
+        }
+        td.paint::before { color: rgba(0,0,0,.62); }
+        tbody td:last-child { grid-column: span 3; }
+        .chg { min-width: 0; }
+        tfoot tr { background: #f2f2f2; }
+        tfoot td { background: transparent; }
+        tfoot td.motto { grid-column: span 3; white-space: normal; font-size: 15px; }
+        tfoot td.word { grid-column: span 3; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="topbar">
+        <div class="date"><span id="today"></span><span class="weekday" id="weekday"></span></div>
+        <div class="spacer"></div>
+        <button type="button" id="resetBtn">還原</button>
+        <button type="button" id="updateBtn" class="primary">更新</button>
+      </div>
+
+      <p class="note">
+      </p>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <div class="sheet">
+        <table aria-label="持股盈虧表">
+          <colgroup>
+            <col class="c-code"><col class="c-close"><col class="c-change"><col class="c-pct">
+            <col class="c-cost"><col class="c-lots"><col class="c-e"><col class="c-t">
+            <col class="c-d"><col class="c-dpct">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>代號</th><th>收盤</th><th>漲跌</th><th>%</th><th>成本</th>
+              <th>張數</th><th>E成本價</th><th>T現總價</th><th>D盈虧</th><th>%</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+          <tfoot>
+            <tr>
+              <td class="motto" colspan="2" data-label="合計">(先)紅橙黃綠藍紫</td>
+              <td class="word" colspan="3">股市壹路發</td>
+              <td data-label="總張數" id="totLots"></td>
+              <td data-label="E成本價合計" id="totE"></td>
+              <td data-label="T現總價合計" id="totT"></td>
+              <td data-label="D盈虧合計" id="totD"></td>
+              <td data-label="合計 %" id="totPct"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <p class="foot"></p>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        /* label=畫面顯示代號，code=證交所抓價代號；close/change 為 2026/12/18 收盤（更新前預設） */
+        var HOLDINGS = [
+          { label: "407A", code: "00407A", cost: 8.78,  lots: 75,  close: 7.04,  change: -0.17 },
+          { label: "878",  code: "00878",  cost: 20.21, lots: 42,  close: 27.66, change: -0.07 },
+          { label: "916",  code: "00916",  cost: 22.90, lots: 2,   close: 27.02, change: 0.39 },
+          { label: "919",  code: "00919",  cost: 23.53, lots: 26,  close: 25.64, change: 0.07 },
+          { label: "924",  code: "00924",  cost: 27.41, lots: 25,  close: 31.01, change: 0.71 },
+          { label: "9816", code: "009816", cost: 13.55, lots: 100, close: 13.20, change: -0.02 },
+          { label: "4142", code: "4142",   cost: 18.45, lots: 2,   close: 14.90, change: 0.05 }
+        ];
+
+        var tbody = document.getElementById("rows");
+        var statusEl = document.getElementById("status");
+        var updateBtn = document.getElementById("updateBtn");
+
+        /* 當天年月日 */
+        var now = new Date();
+        document.getElementById("today").textContent =
+          now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日";
+        document.getElementById("weekday").textContent =
+          "星期" + "日一二三四五六".charAt(now.getDay());
+
+        function makeCell(label, className) {
+          var td = document.createElement("td");
+          td.setAttribute("data-label", label);
+          if (className) td.className = className;
+          return td;
+        }
+        function makeNumberInput(value, label) {
+          var input = document.createElement("input");
+          input.type = "number";
+          input.step = "any";
+          input.min = "0";
+          input.inputMode = "decimal";
+          input.value = value;
+          input.setAttribute("aria-label", label);
+          return input;
+        }
+
+        var rows = HOLDINGS.map(function (h, i) {
+          var tr = document.createElement("tr");
+          tr.className = "r" + i;
+
+          var codeTd = makeCell("代號", "paint");
+          codeTd.textContent = h.label;
+
+          var closeTd = makeCell("收盤");
+          var changeTd = makeCell("漲跌");
+          var chgSpan = document.createElement("span");
+          chgSpan.className = "chg";
+          changeTd.appendChild(chgSpan);
+          var pctTd = makeCell("%");
+
+          var costTd = makeCell("成本");
+          var cost = makeNumberInput(h.cost.toFixed(2), h.label + " 成本");
+          costTd.appendChild(cost);
+
+          var lotsTd = makeCell("張數");
+          var lots = makeNumberInput(h.lots, h.label + " 張數");
+          lots.inputMode = "numeric";
+          lotsTd.appendChild(lots);
+
+          var eTd = makeCell("E成本價");
+          var tTd = makeCell("T現總價");
+          var dTd = makeCell("D盈虧");
+          var dpctTd = makeCell("%");
+
+          [codeTd, closeTd, changeTd, pctTd, costTd, lotsTd, eTd, tTd, dTd, dpctTd]
+            .forEach(function (td) { tr.appendChild(td); });
+          tbody.appendChild(tr);
+
+          var row = {
+            holding: h, close: closeTd, chg: chgSpan, pct: pctTd,
+            cost: cost, lots: lots, e: eTd, t: tTd, d: dTd, dpct: dpctTd,
+            quote: { close: h.close, change: h.change }
+          };
+          cost.addEventListener("input", recalc);
+          lots.addEventListener("input", recalc);
+          return row;
+        });
+
+        function num(input) {
+          var v = parseFloat(input.value);
+          return isFinite(v) ? v : null;
+        }
+        function fmtInt(v) {
+          return v === null ? "" : String(Math.round(v));
+        }
+        function fmtPct(v) {
+          if (v === null || !isFinite(v)) return "";
+          var s = (Math.round(v * 10) / 10).toFixed(1);
+          return s.replace(/\.0$/, "");
+        }
+        function fmtPrice(v) {
+          return String(Math.round(v * 100) / 100);
+        }
+        function signClass(v) {
+          return v > 0 ? "up-text" : (v < 0 ? "down-text" : "");
+        }
+
+        function renderQuote(row) {
+          var q = row.quote;
+          var prev = q.close - q.change;
+          row.close.textContent = fmtPrice(q.close);
+          row.chg.className = "chg" + (q.change > 0 ? " up" : (q.change < 0 ? " down" : ""));
+          row.chg.textContent = (q.change > 0 ? "+" : "") + q.change.toFixed(2);
+          row.pct.textContent = fmtPct(prev ? q.change / prev * 100 : 0);
+          row.pct.className = signClass(q.change);
+        }
+
+        function recalc() {
+          var totLots = 0, totE = 0, totT = 0, any = false;
+          rows.forEach(function (row) {
+            var cost = num(row.cost), lots = num(row.lots);
+            var e = (cost !== null && lots !== null) ? cost * lots * 1000 : null;
+            var t = (lots !== null) ? row.quote.close * lots * 1000 : null;
+            var d = (e !== null && t !== null) ? t - e : null;
+            var pct = (d !== null && e) ? d / e * 100 : null;
+            row.e.textContent = fmtInt(e);
+            row.t.textContent = fmtInt(t);
+            row.d.textContent = fmtInt(d);
+            row.d.className = signClass(d || 0);
+            row.dpct.textContent = fmtPct(pct);
+            row.dpct.className = signClass(d || 0);
+            if (lots !== null) { totLots += lots; any = true; }
+            if (e !== null) totE += e;
+            if (t !== null) totT += t;
+          });
+          var totD = totT - totE;
+          document.getElementById("totLots").textContent = any ? fmtInt(totLots) : "";
+          document.getElementById("totE").textContent = totE ? fmtInt(totE) : "";
+          document.getElementById("totT").textContent = totT ? fmtInt(totT) : "";
+          var totDEl = document.getElementById("totD");
+          totDEl.textContent = (totE || totT) ? fmtInt(totD) : "";
+          totDEl.className = signClass(totD);
+          var totPctEl = document.getElementById("totPct");
+          totPctEl.textContent = totE ? fmtPct(totD / totE * 100) : "";
+          totPctEl.className = signClass(totD);
+        }
+
+        function setStatus(text, warn) {
+          statusEl.textContent = text;
+          statusEl.className = "status show" + (warn ? " warn" : "");
+        }
+
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          rows.forEach(function (row) {
+            row.cost.value = row.holding.cost.toFixed(2);
+            row.lots.value = row.holding.lots;
+          });
+          recalc();
+          setStatus("已還原預設成本與張數。", false);
+        });
+
+        function fetchWithTimeout(url, timeoutMs) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
+          return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+            .then(function (res) {
+              if (timer) clearTimeout(timer);
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res;
+            })
+            .catch(function (err) {
+              if (timer) clearTimeout(timer);
+              throw err;
+            });
+        }
+
+        /* 證交所官網全市場每日收盤 CSV（有開放 CORS），一次抓齊 7 檔 */
+        function parseCsvLine(line) {
+          var out = [], cur = "", inQuotes = false;
+          for (var i = 0; i < line.length; i++) {
+            var ch = line.charAt(i);
+            if (inQuotes) {
+              if (ch === '"') {
+                if (line.charAt(i + 1) === '"') { cur += '"'; i++; }
+                else inQuotes = false;
+              } else cur += ch;
+            } else if (ch === '"') inQuotes = true;
+            else if (ch === ",") { out.push(cur); cur = ""; }
+            else cur += ch;
+          }
+          out.push(cur);
+          return out;
+        }
+        function fetchTwseCsv() {
+          return fetchWithTimeout(
+            "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY_ALL?response=json", 10000)
+            .then(function (res) { return res.text(); })
+            .then(function (text) {
+              var byCode = {};
+              text.split(/\r?\n/).forEach(function (line) {
+                var f = parseCsvLine(line);
+                /* 日期,證券代號,證券名稱,成交股數,成交金額,開盤,最高,最低,收盤,漲跌,筆數 */
+                if (f.length >= 10 && /^\d{7}$/.test(f[0])) {
+                  byCode[f[1]] = { date: f[0], close: parseFloat(f[8]), change: parseFloat(f[9]) };
+                }
+              });
+              if (!Object.keys(byCode).length) throw new Error("empty");
+              return byCode;
+            });
+        }
+
+        /* 備援：證交所 openapi JSON，直連不通才走轉送 */
+        function fetchTwseOpenApi() {
+          var direct = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL";
+          var toMap = function (list) {
+            var byCode = {};
+            (list || []).forEach(function (item) {
+              byCode[item.Code] = {
+                date: item.Date,
+                close: parseFloat(item.ClosingPrice),
+                change: parseFloat(item.Change)
+              };
+            });
+            if (!Object.keys(byCode).length) throw new Error("empty");
+            return byCode;
+          };
+          return fetchWithTimeout(direct, 8000)
+            .then(function (res) { return res.json(); })
+            .then(toMap)
+            .catch(function () {
+              return fetchWithTimeout(
+                "https://api.allorigins.win/raw?url=" + encodeURIComponent(direct), 15000)
+                .then(function (res) { return res.json(); })
+                .then(toMap);
+            });
+        }
+
+        function fetchTwse() {
+          return fetchTwseCsv().catch(fetchTwseOpenApi);
+        }
+
+        /* 民國日期 1151218 → 2026/12/18 */
+        function rocDate(s) {
+          if (!/^\d{7}$/.test(s || "")) return "";
+          return (parseInt(s.slice(0, 3), 10) + 1911) + "/" +
+            s.slice(3, 5) + "/" + s.slice(5, 7);
+        }
+
+        updateBtn.addEventListener("click", function () {
+          updateBtn.disabled = true;
+          updateBtn.textContent = "更新中…";
+          setStatus("正在抓證交所最新收盤…", false);
+
+          fetchTwse().then(function (byCode) {
+            var ok = [], fail = [], dataDate = "";
+            rows.forEach(function (row) {
+              var item = byCode[row.holding.code];
+              if (item && isFinite(item.close)) {
+                row.quote = {
+                  close: item.close,
+                  change: isFinite(item.change) ? item.change : 0
+                };
+                renderQuote(row);
+                dataDate = rocDate(item.date) || dataDate;
+                ok.push(row.holding.label);
+              } else {
+                fail.push(row.holding.label);
+              }
+            });
+            recalc();
+            if (dataDate) {
+              document.getElementById("quoteDate").textContent =
+                "目前收盤為 " + dataDate + " 證交所資料";
+            }
+            if (ok.length && !fail.length) {
+              setStatus("已更新 7 檔證交所收盤" +
+                (dataDate ? "（資料日期 " + dataDate + "）" : "") +
+                "，T現總價、D盈虧、% 已用收盤價重算。", false);
+            } else if (ok.length) {
+              setStatus("已更新 " + ok.join("、") + "；" + fail.join("、") +
+                " 在證交所資料裡找不到，保留原收盤價。", true);
+            } else {
+              setStatus("證交所資料裡找不到這 7 檔，保留原收盤價，稍後再按一次更新試試。", true);
+            }
+          }).catch(function () {
+            setStatus("這次連不上證交所資料，保留原收盤價；成本、張數仍可編輯計算，稍後再按一次更新試試。", true);
+          }).then(function () {
+            updateBtn.disabled = false;
+            updateBtn.textContent = "更新";
+          });
+        });
+
+        rows.forEach(renderQuote);
+        recalc();
+      })();
+    </script>
+  </body>
+</html>
