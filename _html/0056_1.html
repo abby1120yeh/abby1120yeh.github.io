@@ -1,0 +1,3419 @@
+<TABLE BORDER=1>
+<TR>
+<TD width=47 >0056: </TD>
+<TD width=60 >.</TD>
+<TD width=45 >
+<div id="price51">讀取中...</div>
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=0056")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice51 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price51").innerText = + closeprice51;
+  })
+  .catch(err => {
+    document.getElementById("price51").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD width=49>
+<div id="price51UD">讀取中</div>
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=0056")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice51UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price51UD").innerText = + closeprice51UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price51UD");
+    el.innerText = closeprice51UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price51UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD width=60><CENTER><input type="text" id="price51udf" style="width:55px;"></CENTER></TD>
+<TD width=113>&emsp;&emsp;&emsp;<button onclick="cal()">計算</button>	</TD>
+<TD width=163>&emsp;<a href="https://tw.stock.yahoo.com/quote/5269.TWO" target=new>5269</a>&emsp;/&emsp;<a href="https://tw.stock.yahoo.com/quote/6213.TWO" target=new>6213</a></TD>
+<TD width=575 align="right">2026-12-29</TD>
+
+</TABLE>
+
+
+
+
+
+
+
+<TABLE BORDER=1>
+<TR><TD width=375 bgcolor="B7FF73">
+
+
+
+
+
+
+<table border="1">
+  <tr style="background:#eee; text-align:center;">
+    <th width=55>代號</th>
+    <th width=121>公司</th>
+    <th width=55>收盤</th>
+    <th width=55>漲跌</th>
+    <th width=55>%</th>
+    </tr></td>
+
+
+
+  <tr>
+    <td align="center">2382</td>
+    <td align="center">廣達</td>
+    <td>
+<div id="price1">讀取中</div>
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2382")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice1 = lastDay[6]; // 第 7 欄是收盤
+    const price1 = Math.floor(parseFloat(closeprice1.replace(/,/g, '')));
+    document.getElementById("price1").innerText = price1;
+  })
+  .catch(err => {
+    document.getElementById("price1").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></TD>
+
+    <td>
+<div id="price1UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2382")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice1UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price1UD").innerText = + closeprice1UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price1UD");
+    el.innerText = closeprice1UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price1UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price1udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">2408</td>
+    <td align="center">南亞科</td>
+    <td>
+<div id="price2">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2408")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice2 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price2").innerText = + closePrice2;
+  })
+  .catch(err => {
+    document.getElementById("price2").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+  <td>
+<div id="price2UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2408")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice2UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price2UD").innerText = + closePrice2UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price2UD");
+    el.innerText = closePrice2UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price2UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price2udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">1303</td>
+    <td align="center">南亞</td>
+    <td>
+<div id="price3">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1303")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice3 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price3").innerText = + closePrice3;
+  })
+  .catch(err => {
+    document.getElementById("price3").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+
+<td>
+<div id="price3UD">讀取中</div>
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1303")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice3UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price3UD").innerText = + closePrice3UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price3UD");
+    el.innerText = closePrice3UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price3UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price3udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">6669</td>
+    <td align="center">緯穎</td>
+    <td>
+<div id="price4">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6669")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice4 = lastDay[6]; // 第 7 欄是收盤
+    const price4 = Math.floor(parseFloat(closeprice4.replace(/,/g, '')));
+    document.getElementById("price4").innerText = price4;
+  })
+  .catch(err => {
+    document.getElementById("price4").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></TD>
+    <td>
+<div id="price4UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6669")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice4UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price4UD").innerText = + closePrice4UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price4UD");
+    el.innerText = closePrice4UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price4UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price4udf" style="width:55px;"></TD>
+
+
+
+
+
+  <tr>
+    <td align="center">2357</td>
+    <td align="center">華碩</td>
+    <td>
+<div id="price5">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2357")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice5 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price5").innerText = + closePrice5;
+  })
+  .catch(err => {
+    document.getElementById("price5").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price5UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2357")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice5UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price5UD").innerText = + closePrice5UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price5UD");
+    el.innerText = closePrice5UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price5UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price5udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2317</td>
+    <td align="center">鴻海</td>
+    <td>
+<div id="price6">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2317")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice6 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price6").innerText = + closePrice6;
+  })
+  .catch(err => {
+    document.getElementById("price6").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price6UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2317")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice6UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price6UD").innerText = + closePrice6UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price6UD");
+    el.innerText = closePrice6UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price6UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price6udf" style="width:55px;"></TD>
+
+
+
+
+
+
+  <tr>
+    <td align="center">2603</td>
+    <td align="center">長榮</td>
+    <td>
+<div id="price7">讀取中</div>
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2603")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeP24545 = lastDay[6]; // 第 7 欄是收盤
+    const price = Math.floor(parseFloat(closeP24545.replace(/,/g, '')));
+    document.getElementById("price7").innerText = price;
+  })
+  .catch(err => {
+    document.getElementById("price7").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></TD>
+
+    <td>
+<div id="price7UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2603")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice7UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price7UD").innerText = + closePrice7UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price7UD");
+    el.innerText = closePrice7UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price7UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price7udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">3231</td>
+    <td align="center">緯創</td>
+    <td>
+<div id="price8">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3231")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice8 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price8").innerText = + closePrice8;
+  })
+  .catch(err => {
+    document.getElementById("price8").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price8UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3231")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice8UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price8UD").innerText = + closePrice8UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price8UD");
+    el.innerText = closePrice8UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price8UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price8udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2301</td>
+    <td align="center">光寶科</td>
+    <td>
+<div id="price9">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2301")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice9 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price9").innerText = + closePrice9;
+  })
+  .catch(err => {
+    document.getElementById("price9").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price9UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2301")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice9UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price9UD").innerText = + closePrice9UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price9UD");
+    el.innerText = closePrice9UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price9UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price9udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2379</td>
+    <td align="center">瑞昱</td>
+    <td>
+<div id="price10">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2379")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice10 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price10").innerText = + closePrice10;
+  })
+  .catch(err => {
+    document.getElementById("price10").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price10UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2379")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice10UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price10UD").innerText = + closePrice10UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price10UD");
+    el.innerText = closePrice10UD ;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price10UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price10udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">2891</td>
+    <td align="center">中信金</td>
+    <td>
+<div id="price11">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2891")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice11 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price11").innerText = + closePrice11;
+  })
+  .catch(err => {
+    document.getElementById("price11").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price11UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2891")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice11UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price11UD").innerText = + closePrice11UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price11UD");
+    el.innerText = closePrice11UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price11UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price11udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">2303</td>
+    <td align="center">聯電</td>
+    <td>
+<div id="price12">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2303")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice12 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price12").innerText = + closePrice12;
+  })
+  .catch(err => {
+    document.getElementById("price12").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price12UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2303")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice12UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price12UD").innerText = + closePrice12UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price12UD");
+    el.innerText = closePrice12UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price12UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price12udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2890</td>
+    <td align="center">永豐金</td>
+    <td>
+<div id="price13">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2890")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice13 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price13").innerText = + closePrice13;
+  })
+  .catch(err => {
+    document.getElementById("price13").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+   <td>
+<div id="price13UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2890")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice13UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price13UD").innerText = + closePrice13UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price13UD");
+    el.innerText = closePrice13UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price13UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price13udf" style="width:55px;"></TD>
+
+
+
+</TABLE>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</TD><TD width=375 bgcolor="B7FF73">
+<table border="1">
+  <tr style="background:#eee; text-align:center;">
+    <th width=55>代號</th>
+    <th width=121>公司</th>
+    <th width=55>收盤</th>
+    <th width=55>漲跌</th>
+    <th width=55>%</th>
+    </tr></td>
+
+
+
+  <tr>
+    <td align="center">1216</td>
+    <td align="center">統一</td>
+    <td>
+<div id="price14">讀取中</div>
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1216")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice14 = lastDay[6]; // 第 7 欄是收盤
+    const price14 = Math.floor(parseFloat(closeprice14.replace(/,/g, '')));
+    document.getElementById("price14").innerText = price14;
+  })
+  .catch(err => {
+    document.getElementById("price14").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></TD>
+
+
+
+    <td>
+<div id="price14UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1216")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice14UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price14UD").innerText = + closePrice14UD;    
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price14UD");
+    el.innerText = closePrice14UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price14UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price14udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2885</td>
+    <td align="center">元大金</td>
+    <td>
+<div id="price15">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2885")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice15 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price15").innerText = + closePrice15;
+  })
+  .catch(err => {
+    document.getElementById("price15").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price15UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2885")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice15UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price15UD").innerText = + closePrice15UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price15UD");
+    el.innerText = closePrice15UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price15UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price15udf" style="width:55px;"></TD>
+	
+
+
+  <tr>
+    <td align="center">2344</td>
+    <td align="center">華邦電</td>
+    <td>
+<div id="price16">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2344")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice16 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price16").innerText = + closePrice16;
+  })
+  .catch(err => {
+    document.getElementById("price16").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price16UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2344")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice16UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price16UD").innerText = + closePrice16UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price16UD");
+    el.innerText = closePrice16UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price16UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price16udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">3045</td>
+    <td align="center">台灣大</td>
+    <td>
+<div id="price17">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3045")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice17 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price17").innerText = + closePrice17;
+  })
+  .catch(err => {
+    document.getElementById("price17").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price17UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3045")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice17UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price17UD").innerText = + closePrice17UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price17UD");
+    el.innerText = closePrice17UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price17UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price17udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2883</td>
+    <td align="center">凱基金</td>
+    <td>
+<div id="price18">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2883")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice18 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price18").innerText = + closePrice18;
+  })
+  .catch(err => {
+    document.getElementById("price18").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price18UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2883")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice18UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price18UD").innerText = + closePrice18UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price18UD");
+    el.innerText = closePrice18UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price18UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price18udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">4904</td>
+    <td align="center">遠傳</td>
+    <td>
+<div id="price19">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=4904")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice19 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price19").innerText = + closePrice19;
+  })
+  .catch(err => {
+    document.getElementById("price19").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price19UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=4904")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice19UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price19UD").innerText = + closePrice19UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price19UD");
+    el.innerText = closePrice19UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price19UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price19udf" style="width:55px;"></TD>
+
+  <tr>
+    <td align="center">2887</td>
+    <td align="center">台新光</td>
+    <td>
+<div id="price20">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2887")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice20 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price20").innerText = + closePrice20;
+  })
+  .catch(err => {
+    document.getElementById("price20").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price20UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2887")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice20UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price20UD").innerText = + closePrice20UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price20UD");
+    el.innerText = closePrice20UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price20UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price20udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">2884</td>
+    <td align="center">玉山金</td>
+    <td>
+<div id="price21">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2884")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice21 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price21").innerText = + closePrice21;
+  })
+  .catch(err => {
+    document.getElementById("price21").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price21UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2884")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice21UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price21UD").innerText = + closePrice21UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price21UD");
+    el.innerText = closePrice21UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price21UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price21udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">3036</td>
+    <td align="center">文曄</td>
+    <td>
+<div id="price22">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3036")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice22 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price22").innerText = + closePrice22;
+  })
+  .catch(err => {
+    document.getElementById("price22").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price22UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3036")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice22UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price22UD").innerText = + closePrice22UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price22UD");
+    el.innerText = closePrice22UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price22UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price22udf" style="width:55px;"></TD>
+
+  <tr>
+    <td align="center">3034</td>
+    <td align="center">聯詠</td>
+    <td>
+<div id="price23">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3034")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice23 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price23").innerText = + closePrice23;
+  })
+  .catch(err => {
+    document.getElementById("price23").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price23UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3034")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice23UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price23UD").innerText = + closePrice23UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price23UD");
+    el.innerText = closePrice23UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price23UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price23udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">3044</td>
+    <td align="center">健鼎</td>
+    <td>
+<div id="price24">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3044")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice24 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price24").innerText = + closePrice24;
+  })
+  .catch(err => {
+    document.getElementById("price24").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price24UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3044")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice24UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price24UD").innerText = + closePrice24UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price24UD");
+    el.innerText = closePrice24UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price24UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price24udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">4938</td>
+    <td align="center">和碩</td>
+    <td>
+<div id="price25">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=4938")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice25 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price25").innerText = + closePrice25;
+  })
+  .catch(err => {
+    document.getElementById("price25").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price25UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=4938")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice25UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price25UD").innerText = + closePrice25UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price25UD");
+    el.innerText = closePrice25UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price25UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price25udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">2618</td>
+    <td align="center">長榮航</td>
+    <td>
+<div id="price26">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2618")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice26 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price26").innerText = + closePrice26;
+  })
+  .catch(err => {
+    document.getElementById("price26").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price26UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2618")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice26UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price26UD").innerText = + closePrice26UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price26UD");
+    el.innerText = closePrice26UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price26UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price26udf" style="width:55px;"></TD>
+
+
+ 
+</TABLE>
+
+
+
+
+
+
+
+
+
+
+
+</TD><TD width=375 bgcolor="B7FF73">
+<table border="1">
+  <tr style="background:#eee; text-align:center;">
+    <th width=55>代號</th>
+    <th width=121>公司</th>
+    <th width=55>收盤</th>
+    <th width=55>漲跌</th>
+    <th width=55>%</th>
+    </tr></td>
+
+
+	
+	 <tr>
+    <td align="center">5876</td>
+    <td align="center">上海商</td>
+    <td>
+<div id="price27">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=5876")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice27 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price27").innerText = + closePrice27;
+  })
+  .catch(err => {
+    document.getElementById("price27").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price27UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=5876")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice27UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price27UD").innerText = + closePrice27UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price27UD");
+    el.innerText = closePrice27UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price27UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price27udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">2449</td>
+    <td align="center">京元電</td>
+    <td>
+<div id="price28">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2449")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice28 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price28").innerText = + closePrice28;
+  })
+  .catch(err => {
+    document.getElementById("price28").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price28UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2449")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice28UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price28UD").innerText = + closePrice28UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price28UD");
+    el.innerText = closePrice28UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price28UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price28udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">6505</td>
+    <td align="center">台塑化</td>
+    <td>
+<div id="price29">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6505")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice29 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price29").innerText = + closePrice29;
+  })
+  .catch(err => {
+    document.getElementById("price29").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price29UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6505")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice29UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price29UD").innerText = + closePrice29UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price29UD");
+    el.innerText = closePrice29UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price29UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price29udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">3702</td>
+    <td align="center">大聯大</td>
+    <td>
+<div id="price30">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3702")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice30 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price30").innerText = + closePrice30;
+  })
+  .catch(err => {
+    document.getElementById("price30").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price30UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3702")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closePrice30UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price30UD").innerText = + closePrice30UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price30UD");
+    el.innerText = closePrice30UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+
+  })
+  .catch(err => {
+    document.getElementById("price30UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price30udf" style="width:55px;"></TD>
+
+	
+
+  <tr>
+    <td align="center">6239</td>
+    <td align="center">力成</td>
+    <td>
+<div id="price31">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6239")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice31 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price31").innerText = + closeprice31;
+  })
+  .catch(err => {
+    document.getElementById("price31").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price31UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6239")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice31UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price31UD").innerText = + closeprice31UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price31UD");
+    el.innerText = closeprice31UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price31UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price31udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">2356</td>
+    <td align="center">英業達</td>
+    <td>
+<div id="price32">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2356")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice32 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price32").innerText = + closeprice32;
+  })
+  .catch(err => {
+    document.getElementById("price32").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price32UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2356")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice32UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price32UD").innerText = + closeprice32UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price32UD");
+    el.innerText = closeprice32UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price32UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price32udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">6285</td>
+    <td align="center">啟碁</td>
+    <td>
+<div id="price33">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6285")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice33 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price33").innerText = + closeprice33;
+  })
+  .catch(err => {
+    document.getElementById("price33").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+   <td>
+<div id="price33UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6285")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice33UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price33UD").innerText = + closeprice33UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price33UD");
+    el.innerText = closeprice33UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price33UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price33udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">2347</td>
+    <td align="center">聯強</td>
+    <td>
+<div id="price34">讀取中</div>
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2347")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice34 = lastDay[6]; // 第 7 欄是收盤
+    const price34 = Math.floor(parseFloat(closeprice34.replace(/,/g, '')));
+    document.getElementById("price34").innerText = price34;
+  })
+  .catch(err => {
+    document.getElementById("price34").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></TD>
+
+    <td>
+<div id="price34UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2347")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice34UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price34UD").innerText = + closeprice34UD;    
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price34UD");
+    el.innerText = closeprice34UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price34UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price34udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2376</td>
+    <td align="center">技嘉</td>
+    <td>
+<div id="price35">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2376")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice35 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price35").innerText = + closeprice35;
+  })
+  .catch(err => {
+    document.getElementById("price35").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price35UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2376")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice35UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price35UD").innerText = + closeprice35UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price35UD");
+    el.innerText = closeprice35UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price35UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price35udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">2324</td>
+    <td align="center">仁寶</td>
+    <td>
+<div id="price36">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2324")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice36 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price36").innerText = + closeprice36;
+  })
+  .catch(err => {
+    document.getElementById("price36").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price36UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2324")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice36UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price36UD").innerText = + closeprice36UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price36UD");
+    el.innerText = closeprice36UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price36UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price36udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">2027</td>
+    <td align="center">大成鋼</td>
+    <td>
+<div id="price37">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2027")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice37 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price37").innerText = + closeprice37;
+  })
+  .catch(err => {
+    document.getElementById("price37").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price37UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2027")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice37UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price37UD").innerText = + closeprice37UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price37UD");
+    el.innerText = closeprice37UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price37UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price37udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">2377</td>
+    <td align="center">微星</td>
+    <td>
+<div id="price38">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2377")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice38 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price38").innerText = + closeprice38;
+  })
+  .catch(err => {
+    document.getElementById("price38").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price38UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2377")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice38UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price38UD").innerText = + closeprice38UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price38UD");
+    el.innerText = closeprice38UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price38UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price38udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">2474</td>
+    <td align="center">可成</td>
+    <td>
+<div id="price39">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2474")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice39 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price39").innerText = + closeprice39;
+  })
+  .catch(err => {
+    document.getElementById("price39").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price39UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2474")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice39UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price39UD").innerText = + closeprice39UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price39UD");
+    el.innerText = closeprice39UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price39UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price39udf" style="width:55px;"></TD>
+
+
+
+
+</TABLE>
+
+
+</TD><TD width=375 bgcolor="B7FF73">
+<table border="1">
+  <tr style="background:#eee; text-align:center;">
+    <th width=55>代號</th>
+    <th width=121>公司</th>
+    <th width=55>收盤</th>
+    <th width=55>漲跌</th>
+    <th width=55>%</th>
+    </tr></td>
+
+
+	
+	  <tr>
+    <td align="center">1102</td>
+    <td align="center">亞泥</td>
+    <td>
+<div id="price40">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1102")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice40 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price40").innerText = + closeprice40;
+  })
+  .catch(err => {
+    document.getElementById("price40").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price40UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1102")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice40UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price40UD").innerText = + closeprice40UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price40UD");
+    el.innerText = closeprice40UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price40UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price40udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">3706</td>
+    <td align="center">神達</td>
+    <td>
+<div id="price41">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3706")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice41 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price41").innerText = + closeprice41;
+  })
+  .catch(err => {
+    document.getElementById("price41").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price41UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3706")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice41UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price41UD").innerText = + closeprice41UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price41UD");
+    el.innerText = closeprice41UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price41UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price41udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">2353</td>
+    <td align="center">宏碁</td>
+    <td>
+<div id="price42">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2353")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice42 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price42").innerText = + closeprice42;
+  })
+  .catch(err => {
+    document.getElementById("price42").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price42UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2353")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice42UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price42UD").innerText = + closeprice42UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price42UD");
+    el.innerText = closeprice42UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price42UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price42udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">5269</td>
+    <td align="center">祥碩</td>
+    <td>
+<div id="price43">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=5269")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice43 = lastDay[6]; // 第 7 欄是收盤
+    const price43 = Math.floor(parseFloat(closeprice43.replace(/,/g, '')));
+    document.getElementById("price43").innerText = price43;
+  })
+  .catch(err => {
+    document.getElementById("price43").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></TD>
+    <td>
+<div id="price43UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=5269")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice43UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price43UD").innerText = + closeprice43UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price43UD");
+    el.innerText = closeprice43UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price43UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price43udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">6213</td>
+    <td align="center">聯茂</td>
+    <td>
+<div id="price44">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6213")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice44 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price44").innerText = + closeprice44;
+  })
+  .catch(err => {
+    document.getElementById("price44").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price44UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=6213")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice44UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price44UD").innerText = + closeprice44UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price44UD");
+    el.innerText = closeprice44UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price44UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price44udf" style="width:55px;"></TD>
+
+
+  <tr>
+    <td align="center">3005</td>
+    <td align="center">神基</td>
+    <td>
+<div id="price45">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3005")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice45 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price45").innerText = + closeprice45;
+  })
+  .catch(err => {
+    document.getElementById("price45").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price45UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3005")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice45UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price45UD").innerText = + closeprice45UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price45UD");
+    el.innerText = closeprice45UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price45UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price45udf" style="width:55px;"></TD>
+	
+	
+	
+  <tr>
+    <td align="center">3023</td>
+    <td align="center">信邦</td>
+    <td>
+<div id="price46">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3023")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice46 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price46").innerText = + closeprice46;
+  })
+  .catch(err => {
+    document.getElementById("price46").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price46UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=3023")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice46UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price46UD").innerText = + closeprice46UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price46UD");
+    el.innerText = closeprice46UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price46UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price46udf" style="width:55px;"></TD>
+
+
+
+
+  <tr>
+    <td align="center">1513</td>
+    <td align="center">中興電</td>
+    <td>
+<div id="price47">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1513")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice47 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price47").innerText = + closeprice47;
+  })
+  .catch(err => {
+    document.getElementById("price47").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price47UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=1513")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice47UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price47UD").innerText = + closeprice47UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price47UD");
+    el.innerText = closeprice47UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price47UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price47udf" style="width:55px;"></TD>
+
+
+
+  <tr>
+    <td align="center">2385</td>
+    <td align="center">群光</td>
+    <td>
+<div id="price48">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2385")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice48 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price48").innerText = + closeprice48;
+  })
+  .catch(err => {
+    document.getElementById("price48").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price48UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2385")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice48UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price48UD").innerText = + closeprice48UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price48UD");
+    el.innerText = closeprice48UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price48UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price48udf" style="width:55px;"></TD>
+
+
+
+
+
+
+
+
+
+  <tr>
+    <td align="center">9904</td>
+    <td align="center">寶成</td>
+    <td>
+<div id="price49">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=9904")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice49 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price49").innerText = + closeprice49;
+  })
+  .catch(err => {
+    document.getElementById("price49").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price49UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=9904")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice49UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price49UD").innerText = + closeprice49UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price49UD");
+    el.innerText = closeprice49UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price49UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price49udf" style="width:55px;"></TD>
+
+
+
+ <tr>
+    <td align="center">2645</td>
+    <td align="center">長榮航太</td>
+    <td>
+<div id="price50">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2645")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice50 = lastDay[6]; // 第 7 欄是收盤
+    document.getElementById("price50").innerText = + closeprice50;
+  })
+  .catch(err => {
+    document.getElementById("price50").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+    <td>
+<div id="price50UD">讀取中</div>
+
+<script>
+fetch("https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&stockNo=2645")
+  .then(res => res.json())
+  .then(data => {
+    // 取最後一天資料
+    const lastDay = data.data[data.data.length - 1];
+    const closeprice50UD = lastDay[7]; // 第 7 欄是收盤
+    document.getElementById("price50UD").innerText = + closeprice50UD;
+    let change = lastDay[7];        // 漲跌差
+
+    // 處理字串轉數字（去掉 + 號）
+    change = parseFloat(change.replace('+', ''));
+
+    const el = document.getElementById("price50UD");
+    el.innerText = closeprice50UD;
+
+    // 判斷背景顏色
+    if (change > 0) {
+      el.style.backgroundColor = "#ff4d4f";
+    } else if (change < 0) {
+      el.style.backgroundColor = "#52c41a";
+    } else {
+      el.style.backgroundColor = "white";
+    }
+  })
+  .catch(err => {
+    document.getElementById("price50UD").innerText = "讀/敗";
+    console.error(err);
+  });
+</script></td>
+<TD><input type="text" id="price50udf" style="width:55px;"></TD>
+
+
+<TR><td>．</td>
+</TABLE>
+
+
+
+
+
+
+</TD>
+</TD>  
+</TABLE>
+<PRE><FONT SIZE=2><span style="background-color:#FFFF00">5.9 4.7 4.4 4.1 4.1 3.9 3.8 3.6 3.4 3.3 3.2 2.9 2.9</span style="background-color:#FFFF00">	<u>2.7 2.7 2.6 2.6 2.4 2.4 2.2 2.2 2 1.8 1.7 1.7 1.7</u>  1.6 1.5 1.4 1 1 .9 .9 .8 .8 .8 .7 .7 .7  <u>.7 .7 .6 .6 .6 .5 .5 .5 .5 0.4 .3</u></FONT></PRE>
+
+
+
+
+
+
+
+
+
+
+<script>		
+function cal() {
+    let price1 = parseFloat(document.getElementById("price1").innerText);
+    document.getElementById("price1").value = Math.round(price1);
+    let price1UD = parseFloat(document.getElementById("price1UD").innerText);
+    document.getElementById("price1UD").value = Math.round(price1UD);
+    let price1udf = 100*price1UD/(price1-price1UD);
+    document.getElementById("price1udf").value = Math.round(100*price1udf)/100;
+
+    let price2 = parseFloat(document.getElementById("price2").innerText);
+    document.getElementById("price2").value = Math.round(price2);
+    let price2UD = parseFloat(document.getElementById("price2UD").innerText);
+    document.getElementById("price2UD").value = Math.round(price2UD);
+    let price2udf = 100*price2UD/(price2-price2UD);
+    document.getElementById("price2udf").value = Math.round(100*price2udf)/100;
+
+    let price3 = parseFloat(document.getElementById("price3").innerText);
+    document.getElementById("price3").value = Math.round(price3);
+    let price3UD = parseFloat(document.getElementById("price3UD").innerText);
+    document.getElementById("price3UD").value = Math.round(price3UD);
+    let price3udf = 100*price3UD/(price3-price3UD);
+    document.getElementById("price3udf").value = Math.round(100*price3udf)/100;
+
+    let price4 = parseFloat(document.getElementById("price4").innerText);
+    document.getElementById("price4").value = Math.round(price4);
+    let price4UD = parseFloat(document.getElementById("price4UD").innerText);
+    document.getElementById("price4UD").value = Math.round(price4UD);
+    let price4udf = 100*price4UD/(price4-price4UD);
+    document.getElementById("price4udf").value = Math.round(100*price4udf)/100;
+
+    let price5 = parseFloat(document.getElementById("price5").innerText);
+    document.getElementById("price5").value = Math.round(price5);
+    let price5UD = parseFloat(document.getElementById("price5UD").innerText);
+    document.getElementById("price5UD").value = Math.round(price5UD);
+    let price5udf = 100*price5UD/(price5-price5UD);
+    document.getElementById("price5udf").value = Math.round(100*price5udf)/100;
+
+    let price6 = parseFloat(document.getElementById("price6").innerText);
+    document.getElementById("price6").value = Math.round(price6);
+    let price6UD = parseFloat(document.getElementById("price6UD").innerText);
+    document.getElementById("price6UD").value = Math.round(price6UD);
+    let price6udf = 100*price6UD/(price6-price6UD);
+    document.getElementById("price6udf").value = Math.round(100*price6udf)/100;
+
+    let price7 = parseFloat(document.getElementById("price7").innerText);
+    document.getElementById("price7").value = Math.round(price7);
+    let price7UD = parseFloat(document.getElementById("price7UD").innerText);
+    document.getElementById("price7UD").value = Math.round(price7UD);
+    let price7udf = 100*price7UD/(price7-price7UD);
+    document.getElementById("price7udf").value = Math.round(100*price7udf)/100;
+
+    let price8 = parseFloat(document.getElementById("price8").innerText);
+    document.getElementById("price8").value = Math.round(price8);
+    let price8UD = parseFloat(document.getElementById("price8UD").innerText);
+    document.getElementById("price8UD").value = Math.round(price8UD);
+    let price8udf = 100*price8UD/(price8-price8UD);
+    document.getElementById("price8udf").value = Math.round(100*price8udf)/100;
+
+    let price9 = parseFloat(document.getElementById("price9").innerText);
+    document.getElementById("price9").value = Math.round(price9);
+    let price9UD = parseFloat(document.getElementById("price9UD").innerText);
+    document.getElementById("price9UD").value = Math.round(price9UD);
+    let price9udf = 100*price9UD/(price9-price9UD);
+    document.getElementById("price9udf").value = Math.round(100*price9udf)/100;
+
+    let price10 = parseFloat(document.getElementById("price10").innerText);
+    document.getElementById("price10").value = Math.round(price10);
+    let price10UD = parseFloat(document.getElementById("price10UD").innerText);
+    document.getElementById("price10UD").value = Math.round(price10UD);
+    let price10udf = 100*price10UD/(price10-price10UD);
+    document.getElementById("price10udf").value = Math.round(100*price10udf)/100;
+
+
+
+
+
+
+    let price11 = parseFloat(document.getElementById("price11").innerText);
+    document.getElementById("price11").value = Math.round(price11);
+    let price11UD = parseFloat(document.getElementById("price11UD").innerText);
+    document.getElementById("price11UD").value = Math.round(price11UD);
+    let price11udf = 100*price11UD/(price11-price11UD);
+    document.getElementById("price11udf").value = Math.round(100*price11udf)/100;
+
+    let price12 = parseFloat(document.getElementById("price12").innerText);
+    document.getElementById("price12").value = Math.round(price12);
+    let price12UD = parseFloat(document.getElementById("price12UD").innerText);
+    document.getElementById("price12UD").value = Math.round(price12UD);
+    let price12udf = 100*price12UD/(price12-price12UD);
+    document.getElementById("price12udf").value = Math.round(100*price12udf)/100;
+
+    let price13 = parseFloat(document.getElementById("price13").innerText);
+    document.getElementById("price13").value = Math.round(price13);
+    let price13UD = parseFloat(document.getElementById("price13UD").innerText);
+    document.getElementById("price13UD").value = Math.round(price13UD);
+    let price13udf = 100*price13UD/(price13-price13UD);
+    document.getElementById("price13udf").value = Math.round(100*price13udf)/100;
+
+    let price14 = parseFloat(document.getElementById("price14").innerText);
+    document.getElementById("price14").value = Math.round(price14);
+    let price14UD = parseFloat(document.getElementById("price14UD").innerText);
+    document.getElementById("price14UD").value = Math.round(price14UD);
+    let price14udf = 100*price14UD/(price14-price14UD);
+    document.getElementById("price14udf").value = Math.round(100*price14udf)/100;
+
+    let price15 = parseFloat(document.getElementById("price15").innerText);
+    document.getElementById("price15").value = Math.round(price15);
+    let price15UD = parseFloat(document.getElementById("price15UD").innerText);
+    document.getElementById("price15UD").value = Math.round(price15UD);
+    let price15udf = 100*price15UD/(price15-price15UD);
+    document.getElementById("price15udf").value = Math.round(100*price15udf)/100;
+
+    let price16 = parseFloat(document.getElementById("price16").innerText);
+    document.getElementById("price16").value = Math.round(price16);
+    let price16UD = parseFloat(document.getElementById("price16UD").innerText);
+    document.getElementById("price16UD").value = Math.round(price16UD);
+    let price16udf = 100*price16UD/(price16-price16UD);
+    document.getElementById("price16udf").value = Math.round(100*price16udf)/100;
+
+    let price17 = parseFloat(document.getElementById("price17").innerText);
+    document.getElementById("price17").value = Math.round(price17);
+    let price17UD = parseFloat(document.getElementById("price17UD").innerText);
+    document.getElementById("price17UD").value = Math.round(price17UD);
+    let price17udf = 100*price17UD/(price17-price17UD);
+    document.getElementById("price17udf").value = Math.round(100*price17udf)/100;
+
+    let price18 = parseFloat(document.getElementById("price18").innerText);
+    document.getElementById("price18").value = Math.round(price18);
+    let price18UD = parseFloat(document.getElementById("price18UD").innerText);
+    document.getElementById("price18UD").value = Math.round(price18UD);
+    let price18udf = 100*price18UD/(price18-price18UD);
+    document.getElementById("price18udf").value = Math.round(100*price18udf)/100;
+
+    let price19 = parseFloat(document.getElementById("price19").innerText);
+    document.getElementById("price19").value = Math.round(price19);
+    let price19UD = parseFloat(document.getElementById("price19UD").innerText);
+    document.getElementById("price19UD").value = Math.round(price19UD);
+    let price19udf = 100*price19UD/(price19-price19UD);
+    document.getElementById("price19udf").value = Math.round(100*price19udf)/100;
+
+    let price20 = parseFloat(document.getElementById("price20").innerText);
+    document.getElementById("price20").value = Math.round(price20);
+    let price20UD = parseFloat(document.getElementById("price20UD").innerText);
+    document.getElementById("price20UD").value = Math.round(price20UD);
+    let price20udf = 100*price20UD/(price20-price20UD);
+    document.getElementById("price20udf").value = Math.round(100*price20udf)/100;
+
+
+
+    let price21 = parseFloat(document.getElementById("price21").innerText);
+    document.getElementById("price21").value = Math.round(price21);
+    let price21UD = parseFloat(document.getElementById("price21UD").innerText);
+    document.getElementById("price21UD").value = Math.round(price21UD);
+    let price21udf = 100*price21UD/(price21-price21UD);
+    document.getElementById("price21udf").value = Math.round(100*price21udf)/100;
+
+    let price22 = parseFloat(document.getElementById("price22").innerText);
+    document.getElementById("price22").value = Math.round(price22);
+    let price22UD = parseFloat(document.getElementById("price22UD").innerText);
+    document.getElementById("price22UD").value = Math.round(price22UD);
+    let price22udf = 100*price22UD/(price22-price22UD);
+    document.getElementById("price22udf").value = Math.round(100*price22udf)/100;
+
+    let price23 = parseFloat(document.getElementById("price23").innerText);
+    document.getElementById("price23").value = Math.round(price23);
+    let price23UD = parseFloat(document.getElementById("price23UD").innerText);
+    document.getElementById("price23UD").value = Math.round(price23UD);
+    let price23udf = 100*price23UD/(price23-price23UD);
+    document.getElementById("price23udf").value = Math.round(100*price23udf)/100;
+
+    let price24 = parseFloat(document.getElementById("price24").innerText);
+    document.getElementById("price24").value = Math.round(price24);
+    let price24UD = parseFloat(document.getElementById("price24UD").innerText);
+    document.getElementById("price24UD").value = Math.round(price24UD);
+    let price24udf = 100*price24UD/(price24-price24UD);
+    document.getElementById("price24udf").value = Math.round(100*price24udf)/100;
+
+    let price25 = parseFloat(document.getElementById("price25").innerText);
+    document.getElementById("price25").value = Math.round(price25);
+    let price25UD = parseFloat(document.getElementById("price25UD").innerText);
+    document.getElementById("price25UD").value = Math.round(price25UD);
+    let price25udf = 100*price25UD/(price25-price25UD);
+    document.getElementById("price25udf").value = Math.round(100*price25udf)/100;
+
+    let price26 = parseFloat(document.getElementById("price26").innerText);
+    document.getElementById("price26").value = Math.round(price26);
+    let price26UD = parseFloat(document.getElementById("price26UD").innerText);
+    document.getElementById("price26UD").value = Math.round(price26UD);
+    let price26udf = 100*price26UD/(price26-price26UD);
+    document.getElementById("price26udf").value = Math.round(100*price26udf)/100;
+
+    let price27 = parseFloat(document.getElementById("price27").innerText);
+    document.getElementById("price27").value = Math.round(price27);
+    let price27UD = parseFloat(document.getElementById("price27UD").innerText);
+    document.getElementById("price27UD").value = Math.round(price27UD);
+    let price27udf = 100*price27UD/(price27-price27UD);
+    document.getElementById("price27udf").value = Math.round(100*price27udf)/100;
+
+    let price28 = parseFloat(document.getElementById("price28").innerText);
+    document.getElementById("price28").value = Math.round(price28);
+    let price28UD = parseFloat(document.getElementById("price28UD").innerText);
+    document.getElementById("price28UD").value = Math.round(price28UD);
+    let price28udf = 100*price28UD/(price28-price28UD);
+    document.getElementById("price28udf").value = Math.round(100*price28udf)/100;
+
+    let price29 = parseFloat(document.getElementById("price29").innerText);
+    document.getElementById("price29").value = Math.round(price29);
+    let price29UD = parseFloat(document.getElementById("price29UD").innerText);
+    document.getElementById("price29UD").value = Math.round(price29UD);
+    let price29udf = 100*price29UD/(price29-price29UD);
+    document.getElementById("price29udf").value = Math.round(100*price29udf)/100;
+
+    let price30 = parseFloat(document.getElementById("price30").innerText);
+    document.getElementById("price30").value = Math.round(price30);
+    let price30UD = parseFloat(document.getElementById("price30UD").innerText);
+    document.getElementById("price30UD").value = Math.round(price30UD);
+    let price30udf = 100*price30UD/(price30-price30UD);
+    document.getElementById("price30udf").value = Math.round(100*price30udf)/100;
+
+    let price31 = parseFloat(document.getElementById("price31").innerText);
+    document.getElementById("price31").value = Math.round(price31);
+    let price31UD = parseFloat(document.getElementById("price31UD").innerText);
+    document.getElementById("price31UD").value = Math.round(price31UD);
+    let price31udf = 100*price31UD/(price31-price31UD);
+    document.getElementById("price31udf").value = Math.round(100*price31udf)/100;
+
+    let price32 = parseFloat(document.getElementById("price32").innerText);
+    document.getElementById("price32").value = Math.round(price32);
+    let price32UD = parseFloat(document.getElementById("price32UD").innerText);
+    document.getElementById("price32UD").value = Math.round(price32UD);
+    let price32udf = 100*price32UD/(price32-price32UD);
+    document.getElementById("price32udf").value = Math.round(100*price32udf)/100;
+
+    let price33 = parseFloat(document.getElementById("price33").innerText);
+    document.getElementById("price33").value = Math.round(price33);
+    let price33UD = parseFloat(document.getElementById("price33UD").innerText);
+    document.getElementById("price33UD").value = Math.round(price33UD);
+    let price33udf = 100*price33UD/(price33-price33UD);
+    document.getElementById("price33udf").value = Math.round(100*price33udf)/100;
+
+    let price34 = parseFloat(document.getElementById("price34").innerText);
+    document.getElementById("price34").value = Math.round(price34);
+    let price34UD = parseFloat(document.getElementById("price34UD").innerText);
+    document.getElementById("price34UD").value = Math.round(price34UD);
+    let price34udf = 100*price34UD/(price34-price34UD);
+    document.getElementById("price34udf").value = Math.round(100*price34udf)/100;
+
+    let price35 = parseFloat(document.getElementById("price35").innerText);
+    document.getElementById("price35").value = Math.round(price35);
+    let price35UD = parseFloat(document.getElementById("price35UD").innerText);
+    document.getElementById("price35UD").value = Math.round(price35UD);
+    let price35udf = 100*price35UD/(price35-price35UD);
+    document.getElementById("price35udf").value = Math.round(100*price35udf)/100;
+
+    let price36 = parseFloat(document.getElementById("price36").innerText);
+    document.getElementById("price36").value = Math.round(price36);
+    let price36UD = parseFloat(document.getElementById("price36UD").innerText);
+    document.getElementById("price36UD").value = Math.round(price36UD);
+    let price36udf = 100*price36UD/(price36-price36UD);
+    document.getElementById("price36udf").value = Math.round(100*price36udf)/100;
+
+    let price37 = parseFloat(document.getElementById("price37").innerText);
+    document.getElementById("price37").value = Math.round(price37);
+    let price37UD = parseFloat(document.getElementById("price37UD").innerText);
+    document.getElementById("price37UD").value = Math.round(price37UD);
+    let price37udf = 100*price37UD/(price37-price37UD);
+    document.getElementById("price37udf").value = Math.round(100*price37udf)/100;
+
+    let price38 = parseFloat(document.getElementById("price38").innerText);
+    document.getElementById("price38").value = Math.round(price38);
+    let price38UD = parseFloat(document.getElementById("price38UD").innerText);
+    document.getElementById("price38UD").value = Math.round(price38UD);
+    let price38udf = 100*price38UD/(price38-price38UD);
+    document.getElementById("price38udf").value = Math.round(100*price38udf)/100;
+
+    let price39 = parseFloat(document.getElementById("price39").innerText);
+    document.getElementById("price39").value = Math.round(price39);
+    let price39UD = parseFloat(document.getElementById("price39UD").innerText);
+    document.getElementById("price39UD").value = Math.round(price39UD);
+    let price39udf = 100*price39UD/(price39-price39UD);
+    document.getElementById("price39udf").value = Math.round(100*price39udf)/100;
+
+    let price40 = parseFloat(document.getElementById("price40").innerText);
+    document.getElementById("price40").value = Math.round(price40);
+    let price40UD = parseFloat(document.getElementById("price40UD").innerText);
+    document.getElementById("price40UD").value = Math.round(price40UD);
+    let price40udf = 100*price40UD/(price40-price40UD);
+    document.getElementById("price40udf").value = Math.round(100*price40udf)/100;
+
+    let price41 = parseFloat(document.getElementById("price41").innerText);
+    document.getElementById("price41").value = Math.round(price41);
+    let price41UD = parseFloat(document.getElementById("price41UD").innerText);
+    document.getElementById("price41UD").value = Math.round(price41UD);
+    let price41udf = 100*price41UD/(price41-price41UD);
+    document.getElementById("price41udf").value = Math.round(100*price41udf)/100;
+
+    let price42 = parseFloat(document.getElementById("price42").innerText);
+    document.getElementById("price42").value = Math.round(price42);
+    let price42UD = parseFloat(document.getElementById("price42UD").innerText);
+    document.getElementById("price42UD").value = Math.round(price42UD);
+    let price42udf = 100*price42UD/(price42-price42UD);
+    document.getElementById("price42udf").value = Math.round(100*price42udf)/100;
+
+    let price43 = parseFloat(document.getElementById("price43").innerText);
+    document.getElementById("price43").value = Math.round(price43);
+    let price43UD = parseFloat(document.getElementById("price43UD").innerText);
+    document.getElementById("price43UD").value = Math.round(price43UD);
+    let price43udf = 100*price43UD/(price43-price43UD);
+    document.getElementById("price43udf").value = Math.round(100*price43udf)/100;
+
+    let price44 = parseFloat(document.getElementById("price44").innerText);
+    document.getElementById("price44").value = Math.round(price44);
+    let price44UD = parseFloat(document.getElementById("price44UD").innerText);
+    document.getElementById("price44UD").value = Math.round(price44UD);
+    let price44udf = 100*price44UD/(price44-price44UD);
+    document.getElementById("price44udf").value = Math.round(100*price44udf)/100;
+
+    let price45 = parseFloat(document.getElementById("price45").innerText);
+    document.getElementById("price45").value = Math.round(price45);
+    let price45UD = parseFloat(document.getElementById("price45UD").innerText);
+    document.getElementById("price45UD").value = Math.round(price45UD);
+    let price45udf = 100*price45UD/(price45-price45UD);
+    document.getElementById("price45udf").value = Math.round(100*price45udf)/100;
+
+    let price46 = parseFloat(document.getElementById("price46").innerText);
+    document.getElementById("price46").value = Math.round(price46);
+    let price46UD = parseFloat(document.getElementById("price46UD").innerText);
+    document.getElementById("price46UD").value = Math.round(price46UD);
+    let price46udf = 100*price46UD/(price46-price46UD);
+    document.getElementById("price46udf").value = Math.round(100*price46udf)/100;
+
+    let price47 = parseFloat(document.getElementById("price47").innerText);
+    document.getElementById("price47").value = Math.round(price47);
+    let price47UD = parseFloat(document.getElementById("price47UD").innerText);
+    document.getElementById("price47UD").value = Math.round(price47UD);
+    let price47udf = 100*price47UD/(price47-price47UD);
+    document.getElementById("price47udf").value = Math.round(100*price47udf)/100;
+
+    let price48 = parseFloat(document.getElementById("price48").innerText);
+    document.getElementById("price48").value = Math.round(price48);
+    let price48UD = parseFloat(document.getElementById("price48UD").innerText);
+    document.getElementById("price48UD").value = Math.round(price48UD);
+    let price48udf = 100*price48UD/(price48-price48UD);
+    document.getElementById("price48udf").value = Math.round(100*price48udf)/100;
+
+    let price49 = parseFloat(document.getElementById("price49").innerText);
+    document.getElementById("price49").value = Math.round(price49);
+    let price49UD = parseFloat(document.getElementById("price49UD").innerText);
+    document.getElementById("price49UD").value = Math.round(price49UD);
+    let price49udf = 100*price49UD/(price49-price49UD);
+    document.getElementById("price49udf").value = Math.round(100*price49udf)/100;
+
+    let price50 = parseFloat(document.getElementById("price50").innerText);
+    document.getElementById("price50").value = Math.round(price50);
+    let price50UD = parseFloat(document.getElementById("price50UD").innerText);
+    document.getElementById("price50UD").value = Math.round(price50UD);
+    let price50udf = 100*price50UD/(price50-price50UD);
+    document.getElementById("price50udf").value = Math.round(100*price50udf)/100;
+
+    let price51 = parseFloat(document.getElementById("price51").innerText);
+    document.getElementById("price51").value = Math.round(price51);
+    let price51UD = parseFloat(document.getElementById("price51UD").innerText);
+    document.getElementById("price51UD").value = Math.round(price51UD);
+    let price51udf = 100*price51UD/(price51-price51UD);
+    document.getElementById("price51udf").value = Math.round(100*price51udf)/100;
+
+}</script>
+
